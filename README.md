@@ -36,13 +36,13 @@ The proposed method optimizes task offloading decisions in vehicle-fog-cloud sce
 
 ---
 
-##Random Seed Configuration Strategy
+## Random Seed Configuration Strategy
 
 To ensure the reproducibility of the simulation results, a fixed random seed strategy is adopted in this study. Specifically, at the beginning of each simulation run, the global random seed is initialized using MATLAB’s rng function. A seed value of 42 is used for the main experiments, while different seed values are adopted for comparative experiments. The specified random seed governs all stochastic processes in the simulation. These processes include the random initialization of vehicle positions and velocities, the random generation of task data sizes and CPU cycle requirements, the random initialization of PSO particles, and the stochastic components involved in the PSO velocity update. Furthermore, to evaluate the robustness of the proposed algorithm, each experimental configuration is independently repeated five times using seed values ranging from 42 to 46, and the average results are reported.
 
 ---
 
-##Hardware Configuration and Thread Settings in Multicore Experiments
+## Hardware Configuration and Thread Settings in Multicore Experiments
 
 The multicore parallel computing experiments involve large-scale particle swarm optimization computations and are accelerated using the MATLAB Parallel Computing Toolbox. In the adopted thread allocation strategy, the fitness evaluation of particles is parallelized using a parfor loop with eight worker threads. Subsequently, simulations of different algorithmic schemes are executed serially in separate MATLAB instances to avoid resource contention. In addition, the MATLAB graphical user interface is disabled to reduce runtime overhead. Finally, a single-program multiple-data (SPMD) paradigm is employed for large-scale data processing, and memory preallocation is applied to mitigate the impact of dynamic memory expansion.
 
